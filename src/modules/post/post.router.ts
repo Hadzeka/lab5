@@ -1,12 +1,13 @@
-const router = require('express').Router();
-const controller = require('./post.controller');
+import { Router } from 'express';
+import * as controller from './post.controller';
 
+const router = Router();
 router.get('/', controller.getAll);
 router.get('/:id', controller.getById);
 router.get('/:id/user', controller.getPostUser);
 router.get('/:id/comments', controller.getPostComments);
 router.post('/', controller.create);
 router.put('/:id', controller.update);
-router.delete('/:id', controller.delete);
+router.delete('/:id', controller.deletePost);
 
-module.exports = router;
+export default router;
