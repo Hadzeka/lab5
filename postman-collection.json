@@ -1,0 +1,206 @@
+{
+  "info": {
+    "name": "Blog API (TypeScript)",
+    "description": "REST API для блога (User, Post, Comment). Работает на http://localhost:4000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "GET all users",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/users"
+          }
+        },
+        {
+          "name": "GET user by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/users/{{userId}}"
+          }
+        },
+        {
+          "name": "POST create user",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:4000/users",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Петров\",\n  \"email\": \"ivan@example.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT update user",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:4000/users/{{userId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Иван Сидоров\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE user (cascade)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:4000/users/{{userId}}"
+          }
+        },
+        {
+          "name": "GET user's posts",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/users/{{userId}}/posts"
+          }
+        },
+        {
+          "name": "GET user's comments",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/users/{{userId}}/comments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "GET all posts",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/posts"
+          }
+        },
+        {
+          "name": "GET post by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/posts/{{postId}}"
+          }
+        },
+        {
+          "name": "POST create post",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:4000/posts",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Мой первый пост\",\n  \"content\": \"Привет, мир!\",\n  \"userId\": \"{{userId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT update post",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:4000/posts/{{postId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Обновлённый заголовок\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE post (cascade comments)",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:4000/posts/{{postId}}"
+          }
+        },
+        {
+          "name": "GET author of post",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/posts/{{postId}}/user"
+          }
+        },
+        {
+          "name": "GET comments of post",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/posts/{{postId}}/comments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "GET all comments",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/comments"
+          }
+        },
+        {
+          "name": "GET comment by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/comments/{{commentId}}"
+          }
+        },
+        {
+          "name": "POST create comment",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:4000/comments",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Отличный пост!\",\n  \"userId\": \"{{userId}}\",\n  \"postId\": \"{{postId}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT update comment",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:4000/comments/{{commentId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Исправленный комментарий\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE comment",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:4000/comments/{{commentId}}"
+          }
+        },
+        {
+          "name": "GET user of comment",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/comments/{{commentId}}/user"
+          }
+        },
+        {
+          "name": "GET post of comment",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:4000/comments/{{commentId}}/post"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "userId", "value": "" },
+    { "key": "postId", "value": "" },
+    { "key": "commentId", "value": "" }
+  ]
+}
